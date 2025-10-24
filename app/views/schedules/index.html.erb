@@ -1,0 +1,56 @@
+<!-- 予定一覧ページ -->
+
+<h1>予定一覧</h1>
+<!-- 新規作成ボタン -->
+<%= link_to  "新規追加", new_schedule_path, class:"btn-primary" %>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>タイトル</th>
+      <th>開始日</th>
+      <th>終了日</th>
+      <th>終日</th>
+      <th>更新日時</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @schedules.each do |schedule| %>
+	  <tr>
+	    <td><%= schedule.id %></td>
+	    <td><%= schedule.title %></td>	  
+
+  	  <!-- 日付をyyyy/mm/dd形式で表示 -->
+	    <td><%= schedule.start_date.strftime("%Y/%m/%d") if schedule.start_date %></td>
+	    <td><%= schedule.end_date.strftime("%Y/%m/%d") if schedule.end_date %></td>
+
+	    <!-- 終日の予定なら○を表示 -->
+	    <td><%= schedule.all_day ? "○" : "" %></td>
+
+	    <!-- 更新日時をyyyy/mm/dd hh:mm形式で表示 -->
+	    <td><%= schedule.updated_at.strftime("%Y/%m/%d %H:%M") if schedule.updated_at %></td>
+
+	    <!-- 各操作ページへのリンク -->
+      <td>
+        <%= link_to "詳細", schedule_path(schedule) %> |
+        <%= link_to "編集", edit_schedule_path(schedule) %> |
+        <%= link_to "削除", schedule_path(schedule), data: { turbo_method: :delete, turbo_confirm: "予定を削除しますか？" } %>
+      </td>
+  	</tr>
+    <% end %>
+  </tbody>
+</table>
+
+
+<div style="display: flex; justify-content: space-between; margin-top: 20px;">
+  <!-- 左側：予定数の合計 -->
+  <div>
+    予定合計: <%= @schedules.count %> 件
+  </div>
+
+  <!-- 右側：今日の日付 -->
+  <div>
+    本日の日付: <%= Date.current.strftime("%Y/%m/%d") %>
+  </div>
+</div>

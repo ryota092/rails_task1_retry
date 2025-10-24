@@ -1,0 +1,59 @@
+<!-- 予定編集ページ -->
+
+<h1>予定編集</h1>
+<!-- バリデーションエラーがある場合にエラーメッセージを表示 -->
+<% if @schedule.errors.any? %>
+  <div style="color: red; margin-bottom: 20px;">
+    <h3><%= pluralize(@schedule.errors.count, "件のエラー") %>があります</h3>
+    <ul>
+      <% @schedule.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<!-- form_withで既存の@scheduleデータを編集できるフォームを作成 -->
+<%= form_with model: @schedule, local: true do |f| %>
+  <table>
+    <thead>
+      <tr>
+        <th>項目</th>
+        <th>値</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>タイトル</td>
+        <td><%= f.text_field :title %></td>
+      </tr>
+      <tr>
+        <td>開始日</td>
+        <td><%= f.date_field :start_date %></td>
+      </tr>
+      <tr>
+        <td>終了日</td>
+        <td><%= f.date_field :end_date %></td>
+      </tr>
+      <tr>
+        <td>終日</td>
+        <td><%= f.check_box :all_day %></td>
+      </tr>
+      <tr>
+        <td>メモ</td>
+        <td><%= f.text_area :memo %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 10px;">
+    <!-- 更新ボタンをクリックすると更新処理が実行される -->
+    <%= f.submit "更新する" %>
+  </div>
+<% end %>
+
+<div style="margin-top: 10px;">
+  <!-- 詳細・一覧ページへのリンク -->
+  <%= link_to "詳細に戻る", schedule_path(@schedule) %> |
+  <%= link_to "一覧に戻る", schedules_path %>
+</div>
