@@ -1,0 +1,41 @@
+<!-- 予定詳細ページ -->
+
+<h1>予定詳細</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>値</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- 各項目をテーブル形式で表示 -->
+    <tr>
+      <td>タイトル</td>
+      <td><%= @schedule.title %></td>
+    </tr>
+    <tr>
+      <td>開始日</td>
+      <td><%= @schedule.start_date.strftime("%Y/%m/%d") if @schedule.start_date %></td>
+    </tr>
+    <tr>
+      <td>終了日</td>
+      <td><%= @schedule.end_date.strftime("%Y/%m/%d") if @schedule.end_date %></td>
+    </tr>
+    <tr>
+      <td>終日</td>
+      <td><%= @schedule.all_day ? "○" : "" %></td>
+    </tr>
+    <tr>
+      <td>メモ</td>
+      <td><%= @schedule.memo %></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 編集・一覧ページへのリンク -->
+<div style="margin-top: 10px;">
+  <%= link_to "編集する", edit_schedule_path(@schedule) %> |
+  <%= link_to "一覧に戻る", schedules_path %>
+</div>

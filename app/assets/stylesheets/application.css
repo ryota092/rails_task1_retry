@@ -13,3 +13,109 @@
  *= require_tree .
  *= require_self
  */
+.flash {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+.flash.notice {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.flash.alert {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* カレンダーの背景色を変更 */
+.bootstrap-material-datetimepicker-widget {
+  background-color: #f0f8ff; /* 薄い青 */
+  border-radius: 12px;
+}
+
+/* 選択中の日付 */
+.bootstrap-material-datetimepicker-widget table td.active {
+  background-color: #4caf50; /* 緑色 */
+  color: white;
+}
+
+/* ヘッダーの日付 */
+.bootstrap-material-datetimepicker-widget .picker-header {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #2196f3; /* 青系 */
+}
+
+.bootstrap-material-datetimepicker-widget {
+  font-size: 14px; /* カレンダー全体の文字サイズ */
+  width: 300px;    /* 幅を固定 */
+}
+
+.bootstrap-material-datetimepicker-widget {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* 土曜日 */
+.bootstrap-material-datetimepicker-widget table td.weekend.sat {
+  color: #2196f3;
+}
+
+/* 日曜日 */
+.bootstrap-material-datetimepicker-widget table td.weekend.sun {
+  color: #f44336;
+}
+
+.bootstrap-material-datetimepicker-widget .picker-footer .btn {
+  background-color: #ff9800; /* 今ボタンなど */
+  color: white;
+  border-radius: 5px;
+}
+
+
+table {
+  border-collapse: collapse; /* セルの線を重ねずに1本にする */
+  width: 100%;               /* 幅をテーブルいっぱいに */
+}
+
+table th,
+table td {
+  border: 1px solid #ccc;    /* 線の色と太さ */
+  padding: 8px;              /* セル内の余白 */
+  text-align: center;        /* 文字を中央揃え */
+}
+
+table thead th {
+  background-color: #f2f2f2; /* ヘッダーの背景色 */
+  font-weight: bold;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #fafafa; /* 偶数行の背景色 */
+}
+
+table tbody tr:nth-child(odd) {
+  background-color: #fff;    /* 奇数行は白 */
+}
+
+table tbody tr:hover {
+  background-color: #e0f7fa; /* ホバーした行の背景色 */
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: #007bff;   /* 青 */
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  margin: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;   /* ホバー時濃い青 */
+  color: white;
+}

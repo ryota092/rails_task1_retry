@@ -1,0 +1,59 @@
+<!-- 新規予定作成ページ -->
+
+<h1>予定作成</h1>
+
+<!-- バリデーションエラーがある場合の表示 -->
+<% if @schedule.errors.any? %>
+  <div style="color: red; margin-bottom: 20px;">
+    <h3><%= pluralize(@schedule.errors.count, "件のエラー") %>があります</h3>
+    <ul>
+      <% @schedule.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<!-- 新規登録フォーム -->
+<%= form_with model: @schedule, local: true do |f| %>
+  <table>
+    <thead>
+      <tr>
+        <th>項目</th>
+        <th>値</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>タイトル</td>
+        <td><%= f.text_field :title %></td>
+      </tr>
+      <tr>
+        <td>開始日</td>
+        <td><%= f.date_field :start_date %></td>
+      </tr>
+      <tr>
+        <td>終了日</td>
+        <td><%= f.date_field :end_date %></td>
+      </tr>
+      <tr>
+        <td>終日</td>
+        <td><%= f.check_box :all_day %></td>
+      </tr>
+      <tr>
+        <td>メモ</td>
+        <td><%= f.text_area :memo %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 作成ボタン -->
+  <div style="margin-top: 10px;">
+    <%= f.submit "作成する" %>
+  </div>
+<% end %>
+
+<!-- 一覧ページへのリンク -->
+<div style="margin-top: 10px;">
+  <%= link_to "一覧に戻る", schedules_path %>
+</div>
